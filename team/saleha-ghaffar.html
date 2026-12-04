@@ -64,7 +64,7 @@
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
     :root {
         --bg: #fafbfc;
@@ -314,6 +314,231 @@
         .field-row { grid-template-columns: 1fr; }
         .section-head h2 { font-size: 30px; }
     }
+
+    :root {
+        --bg: #fbf8f2;
+        --ink: #24211e;
+        --dark: #172a28;
+        --accent: #bd5d42;
+        --accent-dark: #813d31;
+        --accent-soft: #f5e8df;
+        --text: #514a43;
+        --muted: #81786f;
+        --line: #e9e1d8;
+    }
+    body { background: var(--bg); color: var(--text); }
+    .site-header { background: rgba(23,42,40,0.88); }
+    .site-header.scrolled { background: rgba(23,42,40,0.97); }
+    .brand em, .nav a::after { color: #efb69f; background-color: #efb69f; }
+    .nav-cta { background: var(--accent) !important; }
+    .hero {
+        min-height: 780px;
+        background: #f3ede3;
+        color: var(--ink);
+        padding: 145px 40px 90px;
+    }
+    .hero-blob { filter: blur(80px); opacity: 0.22; }
+    .blob-1 { background: #db9778; top: -150px; right: -100px; }
+    .blob-2 { background: #8ea99c; bottom: -180px; left: -100px; }
+    .hero-grid { opacity: 0.34; background-image: radial-gradient(rgba(67,58,49,0.16) 1px, transparent 1px); }
+    .hero-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+        align-items: center;
+        gap: clamp(42px, 7vw, 100px);
+        max-width: 1160px;
+        text-align: left;
+    }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero-avatar {
+        width: 58px; height: 58px; margin: 0 0 26px;
+        font-family: 'DM Serif Display', Georgia, serif;
+        font-size: 24px; font-weight: 400; letter-spacing: 0;
+        color: #fff3e8;
+        background: var(--dark);
+        box-shadow: 0 10px 24px rgba(23,42,40,0.2);
+        animation: floatY 5s ease-in-out infinite;
+    }
+    .hero-avatar::after { inset: -6px; border: 1px solid rgba(189,93,66,0.55); }
+    .eyebrow, .kicker { color: var(--accent); }
+    .hero h1 {
+        font-family: 'DM Serif Display', Georgia, serif;
+        font-weight: 400;
+        font-size: clamp(58px, 7vw, 88px);
+        letter-spacing: -2px;
+        line-height: 0.98;
+    }
+    .hero h1 .grad {
+        background: none;
+        color: var(--accent);
+        -webkit-text-fill-color: currentColor;
+        animation: none;
+    }
+    .hero-sub { margin: 0 0 24px; color: #5e574f; font-size: 17px; max-width: 560px; }
+    .hero-chips { justify-content: flex-start; margin-bottom: 28px; }
+    .chip { background: rgba(255,255,255,0.56); border-color: rgba(67,58,49,0.13); color: #514a43; }
+    .chip b { color: var(--ink); }
+    .hero-cta { justify-content: flex-start; margin-bottom: 34px; }
+    .btn { border-radius: 7px; }
+    .btn-primary { background: var(--dark); box-shadow: 0 10px 25px rgba(23,42,40,0.2); }
+    .btn-ghost { color: var(--dark); border-color: rgba(23,42,40,0.25); background: rgba(255,255,255,0.3); }
+    .hero-stats { margin: 0; gap: 10px; max-width: 560px; }
+    .stat { border-color: rgba(67,58,49,0.12); background: rgba(255,255,255,0.44); border-radius: 8px; text-align: left; }
+    .stat b { color: var(--dark); font-family: 'DM Serif Display', Georgia, serif; font-size: 27px; font-weight: 400; }
+    .stat span { color: #776e65; letter-spacing: 0.7px; }
+    .writer-desk {
+        position: relative;
+        min-height: 440px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        isolation: isolate;
+    }
+    .desk-orbit {
+        position: absolute;
+        width: min(100%, 430px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(129,61,49,0.16);
+        border-radius: 50%;
+        animation: spinSlow 42s linear infinite;
+    }
+    .desk-orbit::before, .desk-orbit::after {
+        content: '';
+        position: absolute;
+        width: 11px; height: 11px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 0 7px rgba(189,93,66,0.12);
+    }
+    .desk-orbit::before { top: 14%; left: 17%; }
+    .desk-orbit::after { bottom: 17%; right: 11%; width: 7px; height: 7px; background: #748e80; }
+    .desk-card {
+        position: relative;
+        z-index: 1;
+        width: min(100%, 370px);
+        padding: 25px;
+        background: #fffdf9;
+        border: 1px solid rgba(72,59,48,0.13);
+        border-radius: 12px;
+        box-shadow: 0 28px 75px rgba(60,47,37,0.16);
+        transform: rotate(-2deg);
+        animation: deskFloat 6s ease-in-out infinite;
+    }
+    @keyframes deskFloat { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-9px) rotate(0deg); } }
+    .desk-topline { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid #eee8df; }
+    .desk-dots { display: flex; gap: 5px; }
+    .desk-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #e4d8cb; }
+    .desk-label { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; color: #8a8076; text-transform: uppercase; }
+    .desk-status { display: inline-flex; align-items: center; gap: 6px; color: #537460; font-size: 10px; font-weight: 700; }
+    .desk-status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #70a27d; box-shadow: 0 0 0 4px rgba(112,162,125,0.14); }
+    .desk-card h2 { margin: 22px 0 10px; color: var(--ink); font-family: 'DM Serif Display', Georgia, serif; font-size: 27px; font-weight: 400; line-height: 1.15; }
+    .desk-card p { color: #776e65; font-size: 12px; line-height: 1.7; }
+    .draft-line { height: 7px; margin-top: 12px; background: #eee8df; border-radius: 10px; overflow: hidden; }
+    .draft-line span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, #d99779, #bd5d42); border-radius: inherit; animation: draftWrite 3s ease-in-out infinite alternate; }
+    .draft-line:nth-of-type(2) span { animation-delay: 0.25s; }
+    .draft-line:nth-of-type(3) span { animation-delay: 0.5s; }
+    .draft-line.short { width: 66%; }
+    @keyframes draftWrite { from { width: 8%; } to { width: 100%; } }
+    .desk-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 15px; border-top: 1px solid #eee8df; color: #877d73; font-size: 10px; }
+    .desk-foot strong { color: var(--accent-dark); font-size: 10px; letter-spacing: 0.5px; }
+    .desk-note {
+        position: absolute;
+        z-index: 2;
+        padding: 12px 15px;
+        background: #253c37;
+        color: #fff;
+        border: 1px solid rgba(255,255,255,0.14);
+        border-radius: 8px;
+        box-shadow: 0 14px 35px rgba(23,42,40,0.2);
+        font-size: 11px;
+        animation: floatY 4.5s ease-in-out infinite;
+    }
+    .desk-note b { display: block; margin-bottom: 2px; font-size: 12px; color: #f2c4ac; }
+    .note-seo { right: -7px; top: 60px; transform: rotate(3deg); }
+    .note-check { left: -8px; bottom: 58px; animation-delay: 1.2s; }
+    .sample-ticker { overflow: hidden; background: var(--dark); color: #f8eee3; padding: 14px 0; }
+    .ticker-track { display: flex; align-items: center; justify-content: center; gap: 28px; min-width: max-content; animation: tickerScroll 28s linear infinite; }
+    .ticker-track span { font-size: 11px; font-weight: 700; letter-spacing: 1.7px; text-transform: uppercase; white-space: nowrap; }
+    .ticker-track i { color: #df9a7c; font-style: normal; font-size: 16px; }
+    @keyframes tickerScroll { to { transform: translateX(-50%); } }
+    .section-head h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; letter-spacing: -0.5px; }
+    .about-copy p strong, .fact b, .service-card h3, .price-card h3, .process-step h3, .exp-title, .booking-form h3, .contact-card b { color: var(--ink); }
+    .fact, .service-card, .price-card, .process-step, .avail-standard, .faq-item, .contact-card { border-color: var(--line); box-shadow: 0 8px 26px rgba(58,46,36,0.045); }
+    .service-card, .price-card, .process-step, .fact, .contact-card { border-radius: 9px; }
+    .service-card::before { background: linear-gradient(90deg, var(--accent), #dba184); }
+    .service-icon, .fact-icon, .contact-card .ic { background: var(--accent-soft); }
+    .who-chip { border-color: var(--line); background: #fffdf9; }
+    .process-num { background: var(--dark); }
+    .avail-premium { background: var(--dark); }
+    .booking { background: var(--dark); }
+    .booking .kicker { color: #efb69f; }
+    .booking .submit-btn { background: var(--accent); }
+    .sample-work { background: #f2ece2; }
+    .sample-layout { display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 28px; align-items: stretch; }
+    .sample-tabs { display: flex; flex-direction: column; gap: 10px; }
+    .sample-tab {
+        display: flex; align-items: center; gap: 14px; width: 100%;
+        padding: 18px; border: 1px solid transparent; border-radius: 8px;
+        background: transparent; color: #5c554d; text-align: left;
+        font: inherit; cursor: pointer; transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .sample-tab:hover { transform: translateX(3px); }
+    .sample-tab[aria-selected="true"] { background: #fffdf9; border-color: #e8ddd1; box-shadow: 0 8px 22px rgba(58,46,36,0.06); color: var(--ink); }
+    .sample-number { color: var(--accent); font-family: 'DM Serif Display', Georgia, serif; font-size: 24px; }
+    .sample-tab b { display: block; font-size: 14px; }
+    .sample-tab small { display: block; color: var(--muted); font-size: 11px; margin-top: 2px; }
+    .sample-paper { min-height: 320px; background: #fffdf9; border: 1px solid #e8ddd1; border-radius: 9px; padding: clamp(24px, 4vw, 42px); box-shadow: 0 18px 45px rgba(58,46,36,0.08); }
+    .sample-paper-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding-bottom: 16px; border-bottom: 1px solid #eee8df; }
+    .sample-paper-top span { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+    .sample-paper-top small { color: #93897e; font-size: 11px; }
+    .sample-paper h3 { margin: 26px 0 12px; color: var(--ink); font: 400 clamp(25px, 3vw, 34px)/1.16 'DM Serif Display', Georgia, serif; }
+    .sample-paper p { max-width: 590px; color: #675f56; font-size: 15px; line-height: 1.85; }
+    .sample-paper .sample-hook { color: #303b35; font-size: 17px; font-weight: 600; }
+    .sample-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .sample-tags span { padding: 6px 10px; border-radius: 4px; background: #f5eee6; color: #76695d; font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; }
+    .sample-disclaimer { margin-top: 15px; color: #81786f; font-size: 12px; }
+    .reveal { transform: translateY(20px); }
+    .nav a:hover { color: #fff3e8; }
+    @media (max-width: 1100px) {
+        .site-header { padding: 0 24px; }
+        .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: rgba(23,42,40,0.98); padding: 20px; gap: 18px; }
+        .nav.open { display: flex; }
+        .menu-btn { display: block; }
+    }
+    @media (max-width: 900px) {
+        .hero { min-height: auto; }
+        .hero-inner { grid-template-columns: 1fr 0.86fr; gap: 34px; }
+        .writer-desk { min-height: 390px; }
+        .desk-card { padding: 20px; }
+        .sample-layout { grid-template-columns: 1fr; }
+        .sample-tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+        .sample-tab { padding: 12px; }
+    }
+    @media (max-width: 640px) {
+        .hero { padding: 116px 20px 58px; }
+        .hero-inner { grid-template-columns: 1fr; gap: 20px; }
+        .hero h1 { font-size: clamp(56px, 16vw, 76px); }
+        .hero-sub { font-size: 16px; }
+        .hero-chips { align-items: flex-start; flex-direction: column; }
+        .chip { max-width: 100%; overflow-wrap: anywhere; }
+        .hero-stats { grid-template-columns: repeat(3, 1fr); }
+        .stat { padding: 14px 10px; }
+        .stat b { font-size: 23px; }
+        .stat span { font-size: 9px; }
+        .writer-desk { min-height: 350px; margin: 8px 4px 0; }
+        .desk-orbit { width: 310px; }
+        .desk-card { max-width: 320px; }
+        .note-seo { right: -4px; top: 24px; }
+        .note-check { left: -3px; bottom: 24px; }
+        .ticker-track { justify-content: flex-start; }
+        .sample-tabs { grid-template-columns: 1fr; gap: 6px; }
+        .sample-tab { padding: 10px 13px; }
+        .sample-paper { min-height: 300px; padding: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        .reveal { opacity: 1; transform: none; }
+    }
 </style>
 </head>
 <body>
@@ -322,13 +547,14 @@
     <a href="#top" class="brand">Saleha<em>.</em>Ghaffar</a>
     <nav class="nav" id="nav">
         <a href="#about">About</a>
+        <a href="#samples">Samples</a>
         <a href="#services">Services</a>
         <a href="#pricing">Pricing</a>
         <a href="#availability">Availability</a>
         <a href="#faq">FAQ</a>
         <a href="#booking" class="nav-cta">Book Now</a>
     </nav>
-    <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">
+    <button class="menu-btn" id="menuButton" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false">
         <span></span><span></span><span></span>
     </button>
 </header>
@@ -338,24 +564,81 @@
     <div class="hero-blob blob-2"></div>
     <div class="hero-grid"></div>
     <div class="hero-inner">
-        <div class="hero-avatar">SG</div>
-        <div class="eyebrow">Content Writer and Team Lead</div>
-        <h1>Saleha<br><span class="grad">Ghaffar</span></h1>
-        <p class="hero-sub">I write clear, persuasive content that helps online brands sell more. Product listings, website copy, YouTube scripts, emails, and everything in between.</p>
-        <div class="hero-chips">
-            <span class="chip">📍 Mian Channu, Pakistan</span>
-            <span class="chip">✉ <b>salehaghaffar313@gmail.com</b></span>
-            <span class="chip">📞 <b>+92 332 7885886</b></span>
+        <div class="hero-copy">
+            <div class="hero-avatar" aria-hidden="true">SG</div>
+            <div class="eyebrow">Words with purpose · Content writer</div>
+            <h1>Saleha<br><span class="grad">Ghaffar</span></h1>
+            <p class="hero-sub">Thoughtful writing for people building something online. From the first product page to the next video script, I help make your message clear, useful, and unmistakably yours.</p>
+            <div class="hero-chips">
+                <span class="chip">📍 Mian Channu, Pakistan</span>
+                <span class="chip">✉ <b>salehaghaffar313@gmail.com</b></span>
+                <span class="chip">📞 <b>+92 332 7885886</b></span>
+            </div>
+            <div class="hero-cta">
+                <a href="#booking" class="btn btn-primary">Talk About Your Project <span aria-hidden="true">↗</span></a>
+                <a href="#samples" class="btn btn-ghost">Explore Writing</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><b>4+</b><span>Years Experience</span></div>
+                <div class="stat"><b>12+</b><span>Content Types</span></div>
+                <div class="stat"><b>Global</b><span>Client Base</span></div>
+            </div>
         </div>
-        <div class="hero-cta">
-            <a href="#booking" class="btn btn-primary">Book a Project</a>
-            <a href="#pricing" class="btn btn-ghost">See Pricing</a>
+        <div class="writer-desk" aria-label="Animated illustration of a writer's desk">
+            <div class="desk-orbit" aria-hidden="true"></div>
+            <div class="desk-card">
+                <div class="desk-topline">
+                    <span class="desk-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span class="desk-label">The writing desk</span>
+                    <span class="desk-status">In the works</span>
+                </div>
+                <h2>Good words do more than fill a page.</h2>
+                <p>They make the right person pause, understand, and know what to do next.</p>
+                <div class="draft-line"><span></span></div>
+                <div class="draft-line"><span></span></div>
+                <div class="draft-line short"><span></span></div>
+                <div class="desk-foot"><span>Research · Draft · Refine</span><strong>VOICE FIRST</strong></div>
+            </div>
+            <div class="desk-note note-seo"><b>Search-aware</b>Made for people, shaped for discovery</div>
+            <div class="desk-note note-check"><b>✓ Clear and useful</b>Every line earns its place</div>
         </div>
-        <div class="hero-stats">
-            <div class="stat"><b>4+</b><span>Years Experience</span></div>
-            <div class="stat"><b>12+</b><span>Content Types</span></div>
-            <div class="stat"><b>Global</b><span>Client Base</span></div>
+    </div>
+</section>
+
+<div class="sample-ticker" aria-label="Writing services">
+    <div class="ticker-track" aria-hidden="true">
+        <span>Product stories</span><i>✳</i><span>Video scripts</span><i>✳</i><span>SEO articles</span><i>✳</i><span>Brand voice</span><i>✳</i><span>Email that connects</span><i>✳</i>
+        <span>Product stories</span><i>✳</i><span>Video scripts</span><i>✳</i><span>SEO articles</span><i>✳</i><span>Brand voice</span><i>✳</i><span>Email that connects</span><i>✳</i>
+    </div>
+</div>
+
+<section class="section sample-work" id="samples">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="kicker">A peek at the page</div>
+            <h2>Different formats. One clear voice.</h2>
+            <p>Choose a format to see how I shape an idea for its audience. These are short concept samples, not client work.</p>
         </div>
+        <div class="sample-layout">
+            <div class="sample-tabs" role="tablist" aria-label="Writing sample formats">
+                <button class="sample-tab" type="button" id="tab-listing" role="tab" aria-selected="true" aria-controls="sample-panel" data-title="A little more calm in your morning." data-type="Product listing · Sample concept" data-copy="Meet the ceramic pour-over made for slow starts and good coffee. Its balanced shape helps water flow evenly, while the comfortable handle makes every cup easy to pour. Simple to use, lovely to leave on the counter." data-tags="Product benefit|Scannable copy|Customer focused">
+                    <span class="sample-number">01</span><span><b>Product page</b><small>Benefits, made tangible</small></span>
+                </button>
+                <button class="sample-tab" type="button" id="tab-video" role="tab" aria-selected="false" aria-controls="sample-panel" data-title="Why does your coffee taste bitter, even when you buy good beans?" data-type="YouTube intro · Sample concept" data-copy="It may not be the beans. In this video, we will look at three small brewing habits that can change the flavor in your cup, and one easy adjustment you can try tomorrow morning." data-tags="Opening hook|Natural narration|Clear structure">
+                    <span class="sample-number">02</span><span><b>Video script</b><small>A hook that earns attention</small></span>
+                </button>
+                <button class="sample-tab" type="button" id="tab-article" role="tab" aria-selected="false" aria-controls="sample-panel" data-title="How to choose a pour-over coffee maker" data-type="SEO article · Sample concept" data-copy="The best pour-over coffee maker is the one that fits your routine. Compare dripper shape, material, filter type, and ease of cleaning before you choose. This guide walks through each detail without making your morning more complicated." data-tags="Search intent|Useful headings|Reader first">
+                    <span class="sample-number">03</span><span><b>SEO article</b><small>Useful before anything else</small></span>
+                </button>
+            </div>
+            <article class="sample-paper" id="sample-panel" role="tabpanel" aria-labelledby="tab-listing" aria-live="polite">
+                <div class="sample-paper-top"><span id="sample-type">Product listing · Sample concept</span><small>Sample excerpt</small></div>
+                <h3 id="sample-title">A little more calm in your morning.</h3>
+                <p id="sample-copy">Meet the ceramic pour-over made for slow starts and good coffee. Its balanced shape helps water flow evenly, while the comfortable handle makes every cup easy to pour. Simple to use, lovely to leave on the counter.</p>
+                <div class="sample-tags" id="sample-tags"><span>Product benefit</span><span>Scannable copy</span><span>Customer focused</span></div>
+            </article>
+        </div>
+        <p class="sample-disclaimer">Illustrative samples only. No client names, performance claims, or unpublished work are used here.</p>
     </div>
 </section>
 
@@ -623,7 +906,47 @@
 
     document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => {
         document.getElementById('nav').classList.remove('open');
+        document.getElementById('menuButton').setAttribute('aria-expanded', 'false');
     }));
+
+    const menuButton = document.getElementById('menuButton');
+    const nav = document.getElementById('nav');
+    menuButton.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const sampleTabs = Array.from(document.querySelectorAll('.sample-tab'));
+    const sampleType = document.getElementById('sample-type');
+    const sampleTitle = document.getElementById('sample-title');
+    const sampleCopy = document.getElementById('sample-copy');
+    const sampleTags = document.getElementById('sample-tags');
+    const samplePanel = document.getElementById('sample-panel');
+
+    function showSample(tab) {
+        sampleTabs.forEach(item => item.setAttribute('aria-selected', String(item === tab)));
+        sampleType.textContent = tab.dataset.type;
+        sampleTitle.textContent = tab.dataset.title;
+        sampleCopy.textContent = tab.dataset.copy;
+        samplePanel.setAttribute('aria-labelledby', tab.id);
+        sampleTags.replaceChildren(...tab.dataset.tags.split('|').map(label => {
+            const tag = document.createElement('span');
+            tag.textContent = label;
+            return tag;
+        }));
+    }
+
+    sampleTabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => showSample(tab));
+        tab.addEventListener('keydown', event => {
+            if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+            event.preventDefault();
+            const offset = event.key === 'ArrowRight' ? 1 : -1;
+            const nextTab = sampleTabs[(index + offset + sampleTabs.length) % sampleTabs.length];
+            nextTab.focus();
+            showSample(nextTab);
+        });
+    });
 
     document.getElementById('bookingForm').addEventListener('submit', function(e) {
         e.preventDefault();
