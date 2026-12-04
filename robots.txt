@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hamza-ghaffar.github.io/sitemap.xml
