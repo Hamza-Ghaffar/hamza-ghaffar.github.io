@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saleha Ghaffar — E-Commerce Content Writer & Team Lead</title>
+<meta name="description" content="Saleha Ghaffar — E-Commerce Content Writer and Team Lead with 4+ years of experience. Product descriptions, SEO content, Amazon & Etsy listings, email copy, and brand messaging for Fiverr, Upwork, and B2B clients.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg: #fafbfc;
+        --ink: #0a0a0a;
+        --dark: #050707;
+        --dark-2: #0c1014;
+        --accent: #0a8276;
+        --accent-dark: #004d47;
+        --accent-soft: #e0f2f1;
+        --gold: #d4a017;
+        --gold-soft: #fff8e1;
+        --text: #444;
+        --muted: #7a7f85;
+        --line: #eceff1;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ── Reveal animations ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @keyframes floatY { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-20px) scale(1.08); } 66% { transform: translate(-20px,15px) scale(0.95); } }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+    /* ── Header ── */
+    .site-header {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 0 40px; height: 72px;
+        background: rgba(5,7,7,0.72);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.scrolled { background: rgba(5,7,7,0.92); box-shadow: 0 8px 30px rgba(0,0,0,0.25); }
+    .brand { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.4px; }
+    .brand em { font-style: normal; color: #4fd1c5; }
+    .nav { display: flex; gap: 26px; align-items: center; }
+    .nav a { color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; position: relative; padding: 6px 0; transition: color 0.25s ease; }
+    .nav a::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: #4fd1c5; transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+    .nav a:hover { color: #fff; }
+    .nav a:hover::after { transform: scaleX(1); }
+    .nav-cta { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff !important; padding: 9px 18px !important; border-radius: 22px; }
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { transform: translateY(-1px); }
+    .menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .menu-btn span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; transition: 0.3s; }
+
+    /* ── Hero ── */
+    .hero {
+        position: relative; min-height: 100vh;
+        display: flex; align-items: center; justify-content: center;
+        background: linear-gradient(135deg, #050707 0%, #0a0a0a 45%, #0c1014 100%);
+        color: #fff; padding: 130px 40px 90px; overflow: hidden;
+    }
+    .hero-blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.5; pointer-events: none; }
+    .blob-1 { width: 480px; height: 480px; background: #0a8276; top: -120px; right: -80px; animation: blob 12s ease-in-out infinite; }
+    .blob-2 { width: 360px; height: 360px; background: #210450; bottom: -100px; left: -60px; animation: blob 15s ease-in-out infinite reverse; }
+    .hero-grid { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 34px 34px; mask-image: radial-gradient(circle at 50% 40%, #000 0%, transparent 75%); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; text-align: center; }
+    .hero-avatar {
+        width: 128px; height: 128px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 42px; font-weight: 900; letter-spacing: -1px;
+        margin: 0 auto 26px; position: relative;
+        background: linear-gradient(135deg, #0a8276, #004d47);
+        box-shadow: 0 16px 44px rgba(10,130,118,0.45);
+        animation: floatY 5s ease-in-out infinite;
+    }
+    .hero-avatar::after {
+        content: ''; position: absolute; inset: -10px; border-radius: 50%;
+        border: 2px dashed rgba(79,209,197,0.4); animation: spinSlow 22s linear infinite;
+    }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; color: #4fd1c5; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(44px, 7vw, 76px); font-weight: 900; letter-spacing: -2.5px; line-height: 1.02; margin-bottom: 20px; }
+    .hero h1 .grad {
+        background: linear-gradient(90deg, #4fd1c5, #9ae6dd, #4fd1c5);
+        background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+        animation: shimmer 6s linear infinite;
+    }
+    .hero-sub { font-size: 19px; line-height: 1.7; color: rgba(255,255,255,0.82); max-width: 640px; margin: 0 auto 26px; font-weight: 300; }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 34px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14); padding: 8px 15px; border-radius: 24px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.85); }
+    .chip b { color: #fff; font-weight: 700; }
+    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 50px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 15px 30px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; box-shadow: 0 10px 30px rgba(10,130,118,0.4); }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 640px; margin: 0 auto; }
+    .stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 20px 14px; }
+    .stat b { display: block; font-size: 30px; font-weight: 900; letter-spacing: -1px; color: #fff; }
+    .stat span { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.6); }
+
+    /* ── Section shell ── */
+    .section { padding: 90px 40px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .section-head { max-width: 640px; margin-bottom: 50px; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .kicker { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 2.5px; color: var(--accent); margin-bottom: 12px; }
+    .section-head h2 { font-size: 38px; font-weight: 900; letter-spacing: -1px; color: #111; line-height: 1.15; margin-bottom: 14px; }
+    .section-head p { font-size: 17px; color: var(--muted); }
+
+    /* ── About ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .about-copy p { font-size: 16px; line-height: 1.9; color: #555; margin-bottom: 18px; }
+    .about-copy p strong { color: #111; }
+    .about-facts { display: flex; flex-direction: column; gap: 14px; }
+    .fact { display: flex; align-items: center; gap: 16px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+    .fact-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: var(--accent-soft); flex-shrink: 0; }
+    .fact b { display: block; font-size: 15px; color: #111; }
+    .fact span { font-size: 13px; color: var(--muted); }
+
+    /* ── Services ── */
+    .services { background: #fff; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .service-card {
+        background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 30px 26px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        position: relative; overflow: hidden;
+    }
+    .service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-dark)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+    .service-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.1); border-color: #e0e0e0; }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: var(--accent-soft); margin-bottom: 18px; }
+    .service-card h3 { font-size: 18px; font-weight: 800; color: #111; margin-bottom: 10px; letter-spacing: -0.3px; }
+    .service-card p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── Availability ── */
+    .avail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .avail-card { border-radius: 16px; padding: 34px 30px; position: relative; overflow: hidden; }
+    .avail-standard { background: #fff; border: 1px solid var(--line); }
+    .avail-premium { background: linear-gradient(135deg, #0a8276, #004d47); color: #fff; }
+    .avail-card h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.4px; }
+    .avail-tag { display: inline-block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; padding: 4px 12px; border-radius: 20px; margin-bottom: 18px; }
+    .tag-std { background: var(--accent-soft); color: var(--accent-dark); }
+    .tag-prem { background: rgba(255,255,255,0.18); color: #fff; }
+    .avail-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 15px; }
+    .avail-premium .avail-row { border-bottom-color: rgba(255,255,255,0.14); }
+    .avail-row:last-child { border-bottom: none; }
+    .avail-row .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+    .avail-premium .avail-row .dot { background: #ffd54f; }
+    .avail-note { margin-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .avail-premium .avail-note { color: rgba(255,255,255,0.8); }
+
+    /* ── Experience ── */
+    .exp-list { list-style: none; padding: 0; position: relative; }
+    .exp-list::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent-dark)); }
+    .exp-list li { position: relative; padding: 0 0 28px 36px; }
+    .exp-list li:last-child { padding-bottom: 0; }
+    .exp-list li::before { content: ''; position: absolute; left: 3px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .exp-title { font-size: 18px; font-weight: 800; color: #111; }
+    .exp-sub { font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+    .exp-list p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+    /* ── Booking ── */
+    .booking { background: linear-gradient(135deg, #050707 0%, #0c1014 100%); color: #fff; }
+    .booking .section-head h2 { color: #fff; }
+    .booking .section-head p { color: rgba(255,255,255,0.65); }
+    .booking .kicker { color: #4fd1c5; }
+    .booking-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 40px; align-items: start; }
+    .booking-info { display: flex; flex-direction: column; gap: 16px; }
+    .booking-info .avail-row { border-bottom-color: rgba(255,255,255,0.12); color: rgba(255,255,255,0.85); }
+    .quick-links { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+    .quick-link { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 14px 18px; font-size: 14px; font-weight: 600; color: #fff; transition: background 0.25s ease, transform 0.25s ease; }
+    .quick-link:hover { background: rgba(255,255,255,0.12); transform: translateX(4px); }
+    .quick-link span { font-size: 18px; }
+
+    .booking-form { background: #fff; border-radius: 20px; padding: 34px; color: var(--text); box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .booking-form h3 { font-size: 22px; font-weight: 800; color: #111; margin-bottom: 6px; }
+    .booking-form .sub { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: #555; margin-bottom: 7px; }
+    .field input, .field select, .field textarea {
+        width: 100%; padding: 13px 14px; border: 1px solid #e2e6ea; border-radius: 10px;
+        font-size: 15px; font-family: inherit; color: #222; background: #fafbfc;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(10,130,118,0.12); background: #fff; }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-note { font-size: 12px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+    .submit-btn { width: 100%; padding: 16px; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; letter-spacing: 0.3px; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(10,130,118,0.35); }
+
+    /* ── Contact ── */
+    .contact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .contact-card { text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 18px; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .contact-card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(0,0,0,0.08); }
+    .contact-card .ic { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 14px; background: var(--accent-soft); }
+    .contact-card b { display: block; font-size: 15px; color: #111; margin-bottom: 4px; }
+    .contact-card span { font-size: 13px; color: var(--muted); word-break: break-word; }
+
+    /* ── Footer ── */
+    .footer { text-align: center; padding: 44px 40px; background: #050707; color: #fff; font-size: 14px; }
+    .footer b { font-weight: 600; }
+    .footer .brand { display: inline-block; margin-bottom: 6px; }
+    .footer-meta { color: rgba(255,255,255,0.5); font-size: 13px; margin-top: 6px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+        .about-grid { grid-template-columns: 1fr; }
+        .services-grid { grid-template-columns: 1fr 1fr; }
+        .booking-layout { grid-template-columns: 1fr; }
+        .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+        .site-header { padding: 0 20px; }
+        .nav { display: none; position: absolute; top: 72px; left: 0; right: 0; flex-direction: column; background: rgba(5,7,7,0.98); padding: 20px; gap: 18px; }
+        .nav.open { display: flex; }
+        .menu-btn { display: block; }
+        .hero { padding: 120px 20px 70px; }
+        .hero-stats { grid-template-columns: 1fr 1fr; }
+        .section { padding: 70px 20px; }
+        .services-grid { grid-template-columns: 1fr; }
+        .avail-grid { grid-template-columns: 1fr; }
+        .contact-grid { grid-template-columns: 1fr; }
+        .field-row { grid-template-columns: 1fr; }
+        .section-head h2 { font-size: 30px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header" id="header">
+    <a href="#top" class="brand">Saleha<em>.</em>Ghaffar</a>
+    <nav class="nav" id="nav">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#availability">Availability</a>
+        <a href="#experience">Experience</a>
+        <a href="#booking" class="nav-cta">Book Now</a>
+    </nav>
+    <button class="menu-btn" onclick="document.getElementById('nav').classList.toggle('open')" aria-label="Menu">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="top">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+        <div class="hero-avatar">SG</div>
+        <div class="eyebrow">E-Commerce Content Writer · Team Lead</div>
+        <h1>Saleha<br><span class="grad">Ghaffar</span></h1>
+        <p class="hero-sub">I turn products into stories that sell — high-converting listings, SEO copy, and brand messaging for e-commerce brands worldwide.</p>
+        <div class="hero-chips">
+            <span class="chip">📍 Mian Channu, Pakistan</span>
+            <span class="chip">✉ <b>salehaghaffar313@gmail.com</b></span>
+            <span class="chip">📞 <b>+92 332 7885886</b></span>
+        </div>
+        <div class="hero-cta">
+            <a href="#booking" class="btn btn-primary">Book a Project</a>
+            <a href="#services" class="btn btn-ghost">View Services</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><b>4+</b><span>Years Experience</span></div>
+            <div class="stat"><b>3</b><span>Client Channels</span></div>
+            <div class="stat"><b>Premium</b><span>Client Support</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ ABOUT ══════════ -->
+<section class="section" id="about">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="kicker">About Me</div>
+            <h2>Copy that sounds like your brand — and sells like it too.</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-copy">
+                <p>With <strong>4+ years of experience in e-commerce content writing</strong>, I help brands, sellers, and agencies rank higher and convert better through clear, persuasive copy. I lead a content team and have worked with clients across <strong>Fiverr, Upwork, personal referrals, and B2B accounts</strong>.</p>
+                <p>From <strong>Amazon and Etsy listings</strong> to full <strong>brand voice guides and email flows</strong>, I focus on writing that sounds like the brand, speaks to the customer, and moves the needle — not filler.</p>
+            </div>
+            <div class="about-facts">
+                <div class="fact"><div class="fact-icon">🛍️</div><div><b>E-Commerce Specialist</b><span>Product, marketplace &amp; brand copy</span></div></div>
+                <div class="fact"><div class="fact-icon">👥</div><div><b>Team Lead</b><span>Content team management &amp; QA</span></div></div>
+                <div class="fact"><div class="fact-icon">🌍</div><div><b>Global Clients</b><span>Fiverr · Upwork · P2P · B2B</span></div></div>
+                <div class="fact"><div class="fact-icon">🕒</div><div><b>Dedicated Support</b><span>Standard + premium availability</span></div></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="section services" id="services">
+    <div class="wrap">
+        <div class="section-head center">
+            <div class="kicker">Working Areas</div>
+            <h2>What I Can Do For Your Brand</h2>
+            <p>End-to-end e-commerce content — from a single listing to a full content strategy.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card reveal"><div class="service-icon">🛒</div><h3>Product Descriptions</h3><p>Benefit-led copy that turns browsers into buyers and reduces returns by setting the right expectations.</p></div>
+            <div class="service-card reveal"><div class="service-icon">🔍</div><h3>SEO Content</h3><p>Keyword-optimized titles, bullet points, and descriptions built to rank on marketplaces and search.</p></div>
+            <div class="service-card reveal"><div class="service-icon">📦</div><h3>Amazon &amp; Etsy Listings</h3><p>Marketplace-ready listings with the right structure, keywords, and persuasion to convert.</p></div>
+            <div class="service-card reveal"><div class="service-icon">✉️</div><h3>Email Marketing Copy</h3><p>Welcome flows, campaigns, and abandoned-cart emails that recover revenue on autopilot.</p></div>
+            <div class="service-card reveal"><div class="service-icon">🎯</div><h3>Brand Voice &amp; Messaging</h3><p>Consistent tone and positioning so every product, page, and email feels like the same brand.</p></div>
+            <div class="service-card reveal"><div class="service-icon">🧭</div><h3>Content Strategy</h3><p>Editorial planning, style guides, and team leadership to keep content consistent at scale.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ AVAILABILITY ══════════ -->
+<section class="section" id="availability">
+    <div class="wrap">
+        <div class="section-head center">
+            <div class="kicker">Availability</div>
+            <h2>Working Hours</h2>
+            <p>Clear, reliable availability — with premium support when you need it most.</p>
+        </div>
+        <div class="avail-grid">
+            <div class="avail-card avail-standard reveal">
+                <span class="avail-tag tag-std">Standard</span>
+                <h3>Monday — Friday</h3>
+                <div class="avail-row"><span class="dot"></span> 7:00 AM — 5:00 PM</div>
+                <div class="avail-note">General projects, revisions, and ongoing content delivery during standard business hours.</div>
+            </div>
+            <div class="avail-card avail-premium reveal">
+                <span class="avail-tag tag-prem">⭐ Premium</span>
+                <h3>Priority Support</h3>
+                <div class="avail-row"><span class="dot"></span> Weekdays · 6:00 PM — 9:00 PM</div>
+                <div class="avail-row"><span class="dot"></span> Weekends · Available on request</div>
+                <div class="avail-note">Reserved for premium clients who need faster turnaround and after-hours availability.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ EXPERIENCE ══════════ -->
+<section class="section" id="experience">
+    <div class="wrap">
+        <div class="section-head">
+            <div class="kicker">Experience</div>
+            <h2>Proven, Reliable, Client-First</h2>
+        </div>
+        <ul class="exp-list">
+            <li class="reveal">
+                <div class="exp-sub">2022 — Present</div>
+                <div class="exp-title">Team Lead — Content Writing</div>
+                <p>Leads and reviews a content team, owns client delivery, and standardizes brand voice and style guides across e-commerce projects.</p>
+            </li>
+            <li class="reveal">
+                <div class="exp-sub">2021 — Present</div>
+                <div class="exp-title">Senior E-Commerce Content Writer</div>
+                <p>Delivers product listings, category copy, SEO optimization, and email campaigns for Fiverr, Upwork, personal/P2P, and B2B clients.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- ══════════ BOOKING ══════════ -->
+<section class="section booking" id="booking">
+    <div class="wrap">
+        <div class="section-head center">
+            <div class="kicker">Book a Project</div>
+            <h2>Let's Work Together</h2>
+            <p>Tell me about your project and I'll get back to you — usually within one business day.</p>
+        </div>
+        <div class="booking-layout">
+            <div class="booking-info">
+                <div class="avail-row"><span class="dot"></span> Monday — Friday · 7:00 AM — 5:00 PM</div>
+                <div class="avail-row"><span class="dot"></span> Premium · evenings 6–9 PM &amp; weekends</div>
+                <div class="quick-links">
+                    <a class="quick-link" href="https://wa.me/923327885886" target="_blank" rel="noopener noreferrer"><span>💬</span> WhatsApp · +92 332 7885886</a>
+                    <a class="quick-link" href="mailto:salehaghaffar313@gmail.com"><span>✉️</span> salehaghaffar313@gmail.com</a>
+                    <a class="quick-link" href="tel:+923327885886"><span>📞</span> Call directly</a>
+                </div>
+            </div>
+            <form class="booking-form" id="bookingForm">
+                <h3>Request a Booking</h3>
+                <div class="sub">This opens WhatsApp with your details pre-filled — no sign-up needed.</div>
+                <div class="field-row">
+                    <div class="field"><label for="bkName">Your Name</label><input id="bkName" type="text" placeholder="John Smith" required></div>
+                    <div class="field"><label for="bkEmail">Email</label><input id="bkEmail" type="email" placeholder="you@email.com" required></div>
+                </div>
+                <div class="field"><label for="bkService">Service Needed</label>
+                    <select id="bkService" required>
+                        <option value="" disabled selected>Select a service</option>
+                        <option>Product Descriptions</option>
+                        <option>SEO Content</option>
+                        <option>Amazon &amp; Etsy Listings</option>
+                        <option>Email Marketing Copy</option>
+                        <option>Brand Voice &amp; Messaging</option>
+                        <option>Content Strategy</option>
+                        <option>Other / Not sure</option>
+                    </select>
+                </div>
+                <div class="field-row">
+                    <div class="field"><label for="bkDate">Preferred Date</label><input id="bkDate" type="date" required></div>
+                    <div class="field"><label for="bkTime">Preferred Time</label><input id="bkTime" type="time" required></div>
+                </div>
+                <div class="field"><label for="bkMsg">Project Details</label><textarea id="bkMsg" placeholder="Tell me about your product, brand, and goals..."></textarea></div>
+                <div class="form-note">Standard hours Mon–Fri 7am–5pm. Premium slots available evenings (6–9pm) and weekends.</div>
+                <button type="submit" class="submit-btn">Send Booking via WhatsApp →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="section" id="contact">
+    <div class="wrap">
+        <div class="section-head center">
+            <div class="kicker">Contact</div>
+            <h2>Get In Touch</h2>
+        </div>
+        <div class="contact-grid">
+            <a class="contact-card reveal" href="mailto:salehaghaffar313@gmail.com"><div class="ic">✉️</div><b>Email</b><span>salehaghaffar313@gmail.com</span></a>
+            <a class="contact-card reveal" href="tel:+923327885886"><div class="ic">📞</div><b>Phone</b><span>+92 332 7885886</span></a>
+            <a class="contact-card reveal" href="https://wa.me/923327885886" target="_blank" rel="noopener noreferrer"><div class="ic">💬</div><b>WhatsApp</b><span>+92 332 7885886</span></a>
+            <div class="contact-card reveal"><div class="ic">📍</div><b>Location</b><span>Mian Channu, 58000, Pakistan</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+    <a href="#top" class="brand">Saleha<em>.</em>Ghaffar</a>
+    <div>E-Commerce Content Writer · Team Lead</div>
+    <div class="footer-meta">© 2026 · Mian Channu, Pakistan · Part of the Hamza Ghaffar team</div>
+</footer>
+
+<script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Header solid on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 30);
+    });
+
+    // Close mobile nav on link click
+    document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => {
+        document.getElementById('nav').classList.remove('open');
+    }));
+
+    // Booking -> WhatsApp
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('bkName').value.trim();
+        const email = document.getElementById('bkEmail').value.trim();
+        const service = document.getElementById('bkService').value;
+        const date = document.getElementById('bkDate').value;
+        const time = document.getElementById('bkTime').value;
+        const msg = document.getElementById('bkMsg').value.trim();
+        const lines = [
+            "Hi Saleha, I'd like to book a project.",
+            "",
+            "Name: " + name,
+            "Email: " + email,
+            "Service: " + service,
+            "Preferred: " + date + " at " + time
+        ];
+        if (msg) lines.push("Details: " + msg);
+        const url = "https://wa.me/923327885886?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(url, "_blank");
+    });
+</script>
+
+</body>
+</html>
